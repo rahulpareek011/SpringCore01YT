@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <!--now within the bean tag inform spring framework that take care of my object -->
+    <!--you have to give fully qualified class name that u want spring to manage -->
+    
+    <!--if u don't give id it will create its own of same name as camel case-->
+    <bean id="java" class="services.Java"/><!--in my application i have these classes that object created within its ioc container -->
+    <bean id="sb" class="services.SpringBoot"/>
+    <bean id="ts" class="services.TShapedSkills">
+    <!-- Inside my TShapedSkills ->setter, inject java object -->
+    	<property ref="java" name="course"></property><!--setterInjection -calls setter present in TShapedClass and says set for java by passing java class object through id -->
+    </bean>
+    
+
+</beans>
